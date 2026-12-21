@@ -1,7 +1,11 @@
 package com.example
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.res.AssetManager
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -94,7 +98,10 @@ class MainActivity : ComponentActivity() {
 
             LocalizedAppContainer(languageCode = prefs.language) {
                 PilotTheme(themeMode = prefs.themeMode) {
-                    AuthGatedPilotRoot(viewModel = viewModel)
+                    AuthGatedPilotRoot(
+                        viewModel = viewModel,
+                        hostActivity = this@MainActivity
+                    )
                 }
             }
         }
@@ -117,7 +124,13 @@ private fun LocalizedAppContainer(
     }
     val localizedContext: Context = remember(languageCode, baseContext, baseConfig) {
         val config = Configuration(baseConfig).apply { setLocale(locale) }
-        baseContext.createConfigurationContext(config)
+        val resContext = baseContext.createConfigurationContext(config)
+        // Wrap baseContext so ContextWrapper chain keeps the host Activity intact for
+        // CredentialManager, startActivity(), and system services.
+        object : ContextWrapper(baseContext) {
+            override fun getResources(): Resources = resContext.resources
+            override fun getAssets(): AssetManager = resContext.assets
+        }
     }
     val localizedConfig = remember(languageCode, baseConfig) {
         Configuration(baseConfig).apply { setLocale(locale) }
@@ -131,7 +144,10 @@ private fun LocalizedAppContainer(
 }
 
 @Composable
-private fun AuthGatedPilotRoot(viewModel: PilotViewModel) {
+private fun AuthGatedPilotRoot(
+    viewModel: PilotViewModel,
+    hostActivity: Activity
+) {
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
 
     DisposableEffect(Unit) {
@@ -143,7 +159,10 @@ private fun AuthGatedPilotRoot(viewModel: PilotViewModel) {
     }
 
     if (currentUser == null) {
-        AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+        AuthScreen(
+            hostActivity = hostActivity,
+            onAuthSuccess = { currentUser = Firebase.auth.currentUser }
+        )
     } else {
         val uid = currentUser!!.uid
         key(uid) {
@@ -273,9 +292,6 @@ private fun PilotAppRoot(
                                 onApproveConfirmation = { viewModel.respondConfirmation(it, true) },
                                 onRejectConfirmation = { viewModel.respondConfirmation(it, false) },
                                 onToggleMode = { viewModel.toggleWorkMode() },
-                                onToggleDrawMode = { viewModel.toggleDrawMode() },
-                                onStrokeAdded = { viewModel.addUserStroke(it) },
-                                onClearStrokes = { viewModel.clearUserStrokes() },
                                 onToggleSystemOverlay = { viewModel.toggleSystemOverlayService() },
                                 onOpenHistory = { navController.navigate(Routes.HISTORY) }
                             )

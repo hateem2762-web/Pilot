@@ -24,9 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Mic
@@ -65,7 +63,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.core.AssistantState
-import com.example.core.DrawStroke
 import com.example.core.OverlayUiState
 import com.example.core.PilotConfig
 import com.example.core.PilotPreferences
@@ -75,7 +72,6 @@ import com.example.data.TaskHistoryEntity
 import com.example.ui.components.ConfirmationBanner
 import com.example.ui.components.PilotStatusOrb
 import com.example.ui.components.StepPlanList
-import com.example.ui.components.VisualFeedbackStage
 import com.example.ui.components.stateColor
 import com.example.ui.components.stateLabel
 import com.example.ui.theme.PilotAmber
@@ -97,9 +93,6 @@ fun HomeScreen(
     onApproveConfirmation: (String) -> Unit,
     onRejectConfirmation: (String) -> Unit,
     onToggleMode: () -> Unit,
-    onToggleDrawMode: () -> Unit,
-    onStrokeAdded: (DrawStroke) -> Unit,
-    onClearStrokes: () -> Unit,
     onToggleSystemOverlay: () -> Unit,
     onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier
@@ -399,49 +392,6 @@ fun HomeScreen(
                 ) {
                     Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = stringResource(R.string.send_command))
                 }
-            }
-        }
-
-        // Visual feedback cursor & freehand drawing stage
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.visual_preview_title),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (overlayState.userStrokes.isNotEmpty()) {
-                            IconButton(onClick = onClearStrokes) {
-                                Icon(Icons.Rounded.Clear, contentDescription = stringResource(R.string.clear_drawing), modifier = Modifier.size(18.dp))
-                            }
-                        }
-                        FilledTonalButton(
-                            onClick = onToggleDrawMode,
-                            colors = ButtonDefaults.filledTonalButtonColors(
-                                containerColor = if (overlayState.drawModeEnabled) PilotAmber.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainerHigh,
-                                contentColor = if (overlayState.drawModeEnabled) PilotAmber else MaterialTheme.colorScheme.onSurface
-                            ),
-                            modifier = Modifier.testTag("draw_mode_toggle_button")
-                        ) {
-                            Icon(Icons.Rounded.Brush, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = if (overlayState.drawModeEnabled) stringResource(R.string.draw_mode_on) else stringResource(R.string.draw_mode_off),
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                        }
-                    }
-                }
-                VisualFeedbackStage(
-                    overlayState = overlayState,
-                    prefs = prefs,
-                    onStrokeAdded = onStrokeAdded
-                )
             }
         }
 
