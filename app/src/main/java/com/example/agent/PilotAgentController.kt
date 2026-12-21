@@ -45,6 +45,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 import java.util.UUID
 
 /**
@@ -502,13 +503,15 @@ class PilotAgentController(
                     delay(150L)
                 }
                 "open_app" -> {
-                    if (prefs.visualFeedbackEnabled) {
-                        OverlayStateBus.showHighlight(RectF(0.18f, 0.28f, 0.82f, 0.44f), call.appName, prefs.cursorColorArgb)
-                        OverlayStateBus.showCursor(0.5f, 0.36f)
-                        delay(stepDelay)
-                        OverlayStateBus.triggerRipple(0.5f, 0.36f)
+                    val launched = launchAppByName(call.appName)
+                    if (!launched) {
+                        OverlayStateBus.updateState {
+                            it.copy(
+                                spokenReply = "\"${call.appName}\" uygulaması cihazda bulunamadı veya açılamadı.",
+                                errorMessage = "\"${call.appName}\" uygulaması açılamadı."
+                            )
+                        }
                     }
-                    launchAppByName(call.appName)
                     delay(350L)
                 }
                 "tap" -> {
@@ -613,24 +616,65 @@ class PilotAgentController(
         OverlayStateBus.clearTransientVisuals()
     }
 
-    private fun launchAppByName(rawName: String) {
-        val key = rawName.trim().lowercase()
-        val pkg = PilotConfig.KNOWN_APPS[key]
-            ?: PilotConfig.KNOWN_APPS.entries.firstOrNull { key.contains(it.key) }?.value
-            ?: rawName.trim()
+    private fun launchAppByName(rawName: String): Boolean {
+        val trLocale = Locale("tr", "TR")
+        val trimmed = rawName.trim()
+        val key = trimmed.lowercase(trLocale)
+        if (key.isBlank()) return false
 
-        if (pkg == context.packageName) return
+        val mapped = PilotConfig.KNOWN_APPS[key]
+            ?: PilotConfig.KNOWN_APPS.entries.firstOrNull { key.contains(it.key) || it.key.contains(key) }?.value
+
+        // Handle intent action targets (e.g. camera)
+        if (mapped != null && mapped.startsWith("android.")) {
+            return try {
+                val intent = Intent(mapped).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(intent)
+                true
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to launch action $mapped", e)
+                false
+            }
+        }
+
+        val pm = context.packageManager
+        val targetPackage = mapped ?: trimmed
+        if (targetPackage == context.packageName) return false
 
         try {
-            val launchIntent = context.packageManager.getLaunchIntentForPackage(pkg)
-            if (launchIntent != null) {
-                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                context.startActivity(launchIntent)
-            } else {
-                Log.w(TAG, "No launch intent found for $pkg ($rawName)")
+            val directIntent = pm.getLaunchIntentForPackage(targetPackage)
+            if (directIntent != null) {
+                directIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(directIntent)
+                return true
             }
+
+            // Fallback: search installed launcher apps by display label or package name
+            val queryIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            val resolved = pm.queryIntentActivities(queryIntent, 0)
+            val match = resolved.firstOrNull { info ->
+                val label = info.loadLabel(pm).toString().lowercase(trLocale)
+                val pkg = info.activityInfo.packageName.lowercase(trLocale)
+                label == key || pkg == key
+            } ?: resolved.firstOrNull { info ->
+                val label = info.loadLabel(pm).toString().lowercase(trLocale)
+                label.contains(key) || (key.length >= 3 && key.contains(label) && label.length >= 3)
+            }
+
+            if (match != null && match.activityInfo.packageName != context.packageName) {
+                val fallbackIntent = pm.getLaunchIntentForPackage(match.activityInfo.packageName)
+                if (fallbackIntent != null) {
+                    fallbackIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(fallbackIntent)
+                    return true
+                }
+            }
+
+            Log.w(TAG, "No launch intent found for $targetPackage ($rawName)")
+            return false
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to launch $pkg", e)
+            Log.e(TAG, "Failed to launch $targetPackage", e)
+            return false
         }
     }
 
