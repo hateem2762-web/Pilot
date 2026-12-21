@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">Pilot</string>
+    <string name="app_slogan">You speak, your phone acts.</string>
+    <string name="accessibility_service_description">Pilot reads the semantic UI tree to execute your voice commands, performs requested taps and swipes, and pauses immediately when you touch the screen. Passwords, card numbers, and OTP fields are masked and never sent to the model.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- States -->
+    <string name="state_idle">Idle</string>
+    <string name="state_listening">Listening…</string>
+    <string name="state_thinking">Thinking…</string>
+    <string name="state_acting">Acting…</string>
+    <string name="state_waiting_confirmation">Awaiting Approval</string>
+    <string name="state_stopped">Stopped</string>
+    <string name="state_error">Error</string>
+
+    <!-- Modes -->
+    <string name="mode_background">Background</string>
+    <string name="mode_on_screen">On-Screen</string>
+    <string name="mode_background_desc">Runs quietly with only a notification and tiny status dot.</string>
+    <string name="mode_on_screen_desc">Shows floating bubble, live transcript, virtual cursor, and step plan.</string>
+
+    <!-- Confirmation Levels -->
+    <string name="confirm_always">Always ask</string>
+    <string name="confirm_critical">Critical only</string>
+    <string name="confirm_trusted">Skip for trusted apps</string>
+
+    <!-- Themes -->
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">System</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Launch Pilot</string>
+    <string name="onboarding_slide1_title">Just speak, let your phone drive</string>
+    <string name="onboarding_slide1_desc">Say \"Hey Pilot\" to start hands-free. Audio stays on-device until wake word activation.</string>
+    <string name="onboarding_slide2_title">Live screen awareness &amp; visual cursor</string>
+    <string name="onboarding_slide2_desc">Reads the Accessibility UI tree first, backed by low-fps frame-diff streaming. Watch every tap and highlight live.</string>
+    <string name="onboarding_slide3_title">You are always in control</string>
+    <string name="onboarding_slide3_desc">Touching the screen instantly halts automation. Critical actions require your approval, and sensitive fields are masked.</string>
+    <string name="wizard_title">Permission Wizard</string>
+    <string name="wizard_subtitle">Enable required system permissions step by step.</string>
+    <string name="flag_secure_notice">Note: FLAG_SECURE screens (such as banking apps) cannot be captured by Android and are automatically excluded.</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_grant">Grant</string>
+
+    <!-- Home -->
+    <string name="start_pilot">Start Pilot</string>
+    <string name="stop_pilot">Stop</string>
+    <string name="resume_prompt">Shall I continue?</string>
+    <string name="resume_action">Resume</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="command_placeholder">Type a command or tap mic…</string>
+    <string name="send_command">Send</string>
+    <string name="quick_macros">Quick Macros</string>
+    <string name="recent_tasks">Recent Tasks</string>
+    <string name="active_plan">Active Task Plan</string>
+    <string name="visual_preview_title">Live Cursor &amp; Draw Canvas</string>
+    <string name="draw_mode_on">Draw Mode On</string>
+    <string name="draw_mode_off">Draw Mode</string>
+    <string name="clear_drawing">Clear</string>
+    <string name="send_drawing_context">Ask About Area</string>
+    <string name="overlay_launch_button">Show Floating Bubble</string>
+    <string name="overlay_stop_button">Hide Bubble</string>
+    <string name="bubble_toggle_mode">Switch Mode</string>
+    <string name="approve_action">Approve &amp; Run</string>
+    <string name="reject_action">Decline</string>
+    <string name="user_input_required">Sensitive field detected (password / OTP / card). Please enter it manually.</string>
+    <string name="empty_tasks_title">No tasks yet</string>
+    <string name="empty_tasks_desc">Try a command like \"Open Notes, write hello, and take a screenshot\".</string>
+
+    <!-- History -->
+    <string name="history_title">Task History</string>
+    <string name="history_last_summary_title">What did you just do?</string>
+    <string name="rerun_task">Run Again</string>
+    <string name="delete_task">Delete</string>
+    <string name="status_success">Success</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_failed">Failed</string>
+    <string name="status_running">Running</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_general">Mode &amp; Wake Word</string>
+    <string name="section_safety">Safety &amp; Approvals</string>
+    <string name="section_visual">Visual Feedback</string>
+    <string name="section_intelligence">Memory &amp; Profiles</string>
+    <string name="section_appearance">Appearance &amp; Accessibility</string>
+    <string name="section_privacy">Privacy &amp; Logs</string>
+    <string name="play_policy_title">Google Play Accessibility Disclosure</string>
+    <string name="clear_logs">Clear Logs</string>
+    <string name="save_button">Save</string>
+    <string name="add_button">Add</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Pilot Status</string>
+    <string name="notif_channel_desc">Shows live status for Pilot voice assistant and screen reading.</string>
+    <string name="notif_capture_channel">Pilot Screen Stream</string>
+    <string name="notif_running_title">Pilot is ready</string>
+    <string name="notif_stop_action">Stop</string>
+    <string name="notif_toggle_mode_action">Switch Mode</string>
+
+    <!-- Auth & Cloud Sync -->
+    <string name="auth_title">Sign in to Pilot</string>
+    <string name="auth_subtitle">Your task history, macros, and non-sensitive preferences stay synced securely with Firebase Firestore.</string>
+    <string name="auth_feature_sync">Cloud Sync</string>
+    <string name="auth_feature_privacy">Privacy Guarded</string>
+    <string name="auth_google_button">Sign in with Google</string>
+    <string name="auth_footer_note">Passwords, card numbers, and OTP codes are never sent to the cloud.</string>
+    <string name="account_section">Account &amp; Cloud</string>
+    <string name="sign_out_button">Sign Out</string>
+    <string name="cloud_connected">Firebase sync active</string>
+    <string name="language_label">Language</string>
+    <string name="theme_label">Theme</string>
+</resources>

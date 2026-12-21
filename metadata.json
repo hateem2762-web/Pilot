@@ -1,0 +1,6 @@
+{
+  "name": "Pilot",
+  "description": "Telefonu sen konuş, o kullansın. Ekranı canlı izleyen ve sesle kontrol eden yapay zeka asistanı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

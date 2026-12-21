@@ -1,0 +1,104 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTask(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.command is string && data.command.size() >= 1 && data.command.size() <= 1000 &&
+        data.summary is string && data.summary.size() <= 2000 &&
+        data.stepsSummary is string && data.stepsSummary.size() <= 3000 &&
+        data.status in ['RUNNING', 'SUCCESS', 'CANCELLED', 'FAILED'] &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMacro(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.triggerPhrase is string && data.triggerPhrase.size() >= 1 && data.triggerPhrase.size() <= 120 &&
+        data.commandPrompt is string && data.commandPrompt.size() >= 1 && data.commandPrompt.size() <= 1000 &&
+        data.iconName is string && data.iconName.size() >= 1 && data.iconName.size() <= 32 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMemory(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.keyLabel is string && data.keyLabel.size() >= 1 && data.keyLabel.size() <= 100 &&
+        data.valueText is string && data.valueText.size() >= 1 && data.valueText.size() <= 500 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/tasks/{taskId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(taskId);
+      allow create: if isOwner(userId) && isValidId(taskId) &&
+        incoming().keys().hasAll(['userId', 'command', 'summary', 'stepsSummary', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'command', 'summary', 'stepsSummary', 'status', 'createdAt', 'updatedAt']) &&
+        isValidTask(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(taskId) &&
+        isValidTask(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['summary', 'stepsSummary', 'status', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(taskId);
+    }
+
+    match /users/{userId}/macros/{macroId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(macroId);
+      allow create: if isOwner(userId) && isValidId(macroId) &&
+        incoming().keys().hasAll(['userId', 'name', 'triggerPhrase', 'commandPrompt', 'iconName', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'name', 'triggerPhrase', 'commandPrompt', 'iconName', 'createdAt', 'updatedAt']) &&
+        isValidMacro(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(macroId) &&
+        isValidMacro(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'triggerPhrase', 'commandPrompt', 'iconName', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(macroId);
+    }
+
+    match /users/{userId}/memories/{memoryId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(memoryId);
+      allow create: if isOwner(userId) && isValidId(memoryId) &&
+        incoming().keys().hasAll(['userId', 'keyLabel', 'valueText', 'category', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'keyLabel', 'valueText', 'category', 'createdAt', 'updatedAt']) &&
+        isValidMemory(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(memoryId) &&
+        isValidMemory(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['keyLabel', 'valueText', 'category', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(memoryId);
+    }
+  }
+}

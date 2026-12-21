@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">Pilot</string>
+    <string name="app_slogan">Telefonu sen konuş, o kullansın.</string>
+    <string name="accessibility_service_description">Pilot, sesli komutlarınızı yerine getirmek için ekrandaki öğeleri anlamsal ağaç olarak okur, hedeflediğiniz öğelere dokunur/kaydırır ve ekrana dokunduğunuz anda otomasyonu durdurur. Şifre, kart numarası ve OTP alanları asla okunmaz veya modele gönderilmez.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Ana Ekran</string>
+    <string name="nav_history">Geçmiş</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- States -->
+    <string name="state_idle">Boşta</string>
+    <string name="state_listening">Dinliyor…</string>
+    <string name="state_thinking">Düşünüyor…</string>
+    <string name="state_acting">İşlem Yapıyor…</string>
+    <string name="state_waiting_confirmation">Onay Bekliyor</string>
+    <string name="state_stopped">Durduruldu</string>
+    <string name="state_error">Hata</string>
+
+    <!-- Modes -->
+    <string name="mode_background">Arka Plan</string>
+    <string name="mode_on_screen">Ekranda</string>
+    <string name="mode_background_desc">Görünür arayüz olmadan sadece bildirim ve minik durum noktasıyla çalışır.</string>
+    <string name="mode_on_screen_desc">Kayan baloncuk, canlı transkript, sanal imleç ve adım listesi görünür.</string>
+
+    <!-- Confirmation Levels -->
+    <string name="confirm_always">Her zaman sor</string>
+    <string name="confirm_critical">Sadece kritikte sor</string>
+    <string name="confirm_trusted">Güvenilir uygulamalarda sorma</string>
+
+    <!-- Themes -->
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_system">Sistem</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Atla</string>
+    <string name="onboarding_next">İleri</string>
+    <string name="onboarding_start">Pilot\'u Başlat</string>
+    <string name="onboarding_slide1_title">Sadece konuş, telefonun kullansın</string>
+    <string name="onboarding_slide1_desc">\"Hey Pilot\" diyerek eller serbest oturumu başlat. Cihaz üstü uyandırma sayesinde oturum açılana kadar buluta ses gitmez.</string>
+    <string name="onboarding_slide2_title">Ekranı canlı görür, ne yaptığını gösterir</string>
+    <string name="onboarding_slide2_desc">Önce Erişilebilirlik UI ağacını okur; gerektiğinde düşük kare hızlı fark-tabanlı akışla destekler. Sanal imleç ve vurgulamalarla her adımı net görürsün.</string>
+    <string name="onboarding_slide3_title">Kontrol her zaman sende</string>
+    <string name="onboarding_slide3_desc">Ekrana dokunduğun anda otomasyon durur. Mesaj gönderme, ödeme ve silme gibi kritik eylemlerde senden açık onay alınır; şifre ve OTP maskelenir.</string>
+    <string name="wizard_title">İzin Sihirbazı</string>
+    <string name="wizard_subtitle">Pilot\'un güvenli çalışması için gerekli izinleri tek tek açabilirsin.</string>
+    <string name="flag_secure_notice">Not: Bankacılık gibi FLAG_SECURE korumalı ekranlar Android güvenliği nedeniyle görüntülenemez ve otomasyondan otomatik olarak dışlanır.</string>
+    <string name="perm_granted">Verildi</string>
+    <string name="perm_grant">İzin Ver</string>
+
+    <!-- Home -->
+    <string name="start_pilot">Pilot\'u Başlat</string>
+    <string name="stop_pilot">Durdur</string>
+    <string name="resume_prompt">Devam edeyim mi?</string>
+    <string name="resume_action">Devam Et</string>
+    <string name="cancel_action">İptal Et</string>
+    <string name="command_placeholder">Komut yaz veya mikrofona bas…</string>
+    <string name="send_command">Gönder</string>
+    <string name="quick_macros">Hızlı Makrolar</string>
+    <string name="recent_tasks">Son Görevler</string>
+    <string name="active_plan">Aktif Görev Planı</string>
+    <string name="visual_preview_title">Canlı İmleç ve Çizim Alanı</string>
+    <string name="draw_mode_on">Çizim Modu Açık</string>
+    <string name="draw_mode_off">Çizim Modu</string>
+    <string name="clear_drawing">Çizimi Temizle</string>
+    <string name="send_drawing_context">Çizilen Alanı Sor</string>
+    <string name="overlay_launch_button">Kayan Baloncuğu Aç</string>
+    <string name="overlay_stop_button">Baloncuğu Kapat</string>
+    <string name="bubble_toggle_mode">Mod Değiştir</string>
+    <string name="approve_action">Onayla ve Yap</string>
+    <string name="reject_action">Reddet</string>
+    <string name="user_input_required">Hassas alan algılandı (şifre / OTP / kart). Lütfen bu bilgiyi kendiniz girin.</string>
+    <string name="empty_tasks_title">Henüz görev yok</string>
+    <string name="empty_tasks_desc">\"Notlar\'a gir, selam yaz ve ekran görüntüsü al\" gibi bir komutla başlayabilirsin.</string>
+
+    <!-- History -->
+    <string name="history_title">Görev Geçmişi</string>
+    <string name="history_last_summary_title">Az önce ne yaptın?</string>
+    <string name="rerun_task">Tekrar Çalıştır</string>
+    <string name="delete_task">Sil</string>
+    <string name="status_success">Başarılı</string>
+    <string name="status_cancelled">İptal</string>
+    <string name="status_failed">Hatalı</string>
+    <string name="status_running">Çalışıyor</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="section_general">Çalışma ve Uyandırma</string>
+    <string name="section_safety">Güvenlik ve Onay</string>
+    <string name="section_visual">Görsel Geri Bildirim</string>
+    <string name="section_intelligence">Zeka ve Profiller</string>
+    <string name="section_appearance">Görünüm ve Erişilebilirlik</string>
+    <string name="section_privacy">Gizlilik ve Kayıtlar</string>
+    <string name="play_policy_title">Google Play Erişilebilirlik Beyanı</string>
+    <string name="clear_logs">Logları Temizle</string>
+    <string name="save_button">Kaydet</string>
+    <string name="add_button">Ekle</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Pilot Çalışma Durumu</string>
+    <string name="notif_channel_desc">Pilot sesli asistanın canlı çalışma ve ekran okuma durumunu gösterir.</string>
+    <string name="notif_capture_channel">Pilot Ekran Akışı</string>
+    <string name="notif_running_title">Pilot hazır</string>
+    <string name="notif_stop_action">Durdur</string>
+    <string name="notif_toggle_mode_action">Mod Değiştir</string>
+
+    <!-- Auth & Cloud Sync -->
+    <string name="auth_title">Pilot hesabına giriş yap</string>
+    <string name="auth_subtitle">Görev geçmişin, makroların ve tercihlerin Firebase Firestore ile cihazlar arasında güvenle eşitlenir.</string>
+    <string name="auth_feature_sync">Bulut Eşitleme</string>
+    <string name="auth_feature_privacy">Gizlilik Korumalı</string>
+    <string name="auth_google_button">Google ile Giriş Yap</string>
+    <string name="auth_footer_note">Şifre, kart numarası ve OTP verileri asla buluta gönderilmez.</string>
+    <string name="account_section">Hesap ve Bulut</string>
+    <string name="sign_out_button">Çıkış Yap</string>
+    <string name="cloud_connected">Firebase bağlantısı aktif</string>
+    <string name="language_label">Dil</string>
+    <string name="theme_label">Tema</string>
+</resources>

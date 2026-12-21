@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "CloudTask": {
+      "title": "CloudTask",
+      "description": "User-scoped task execution record synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this task."
+        },
+        "command": {
+          "type": "string",
+          "description": "User voice or text command."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Concise outcome summary."
+        },
+        "stepsSummary": {
+          "type": "string",
+          "description": "Formatted step breakdown."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["RUNNING", "SUCCESS", "CANCELLED", "FAILED"],
+          "description": "Task execution status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "command", "summary", "stepsSummary", "status", "createdAt", "updatedAt"]
+    },
+    "CloudMacro": {
+      "title": "CloudMacro",
+      "description": "User-authored multi-step shortcut macro.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this macro."
+        },
+        "name": {
+          "type": "string",
+          "description": "Macro display name."
+        },
+        "triggerPhrase": {
+          "type": "string",
+          "description": "Short trigger phrase."
+        },
+        "commandPrompt": {
+          "type": "string",
+          "description": "Multi-step command executed by the macro."
+        },
+        "iconName": {
+          "type": "string",
+          "description": "Icon identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "triggerPhrase", "commandPrompt", "iconName", "createdAt", "updatedAt"]
+    },
+    "CloudMemory": {
+      "title": "CloudMemory",
+      "description": "Non-sensitive user preference or contact nickname for voice context.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this memory entry."
+        },
+        "keyLabel": {
+          "type": "string",
+          "description": "Nickname or preference title."
+        },
+        "valueText": {
+          "type": "string",
+          "description": "Preference value text."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category label (Kişi, Tercih, Kısayol)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "keyLabel", "valueText", "category", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "CloudTask" },
+      "description": "Per-user synced Pilot task history."
+    },
+    "/users/{userId}/macros/{macroId}": {
+      "schema": { "$ref": "CloudMacro" },
+      "description": "Per-user synced Pilot macros."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "CloudMemory" },
+      "description": "Per-user synced non-sensitive context memories."
+    }
+  }
+}
