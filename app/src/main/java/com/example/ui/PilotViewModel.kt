@@ -8,10 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.PilotApplication
 import com.example.agent.PilotAgentController
-import com.example.cloud.CloudSyncRepository
 import com.example.core.ConfirmationLevel
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
 import com.example.core.DrawStroke
 import com.example.core.OverlayUiState
 import com.example.core.PilotPreferences
@@ -37,7 +34,6 @@ class PilotViewModel(application: Application) : AndroidViewModel(application) {
     private val app = application as PilotApplication
     private val prefsRepo = app.preferencesRepository
     private val pilotRepo = app.pilotRepository
-    private val cloudRepo = CloudSyncRepository(application)
 
     val preferences: StateFlow<PilotPreferences> = prefsRepo.preferencesFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, PilotPreferences())
@@ -144,16 +140,6 @@ class PilotViewModel(application: Application) : AndroidViewModel(application) {
         } else ""
 
         agentController.submitCommand(command, preferences.value, drawingContext)
-        if (Firebase.auth.currentUser != null) {
-            viewModelScope.launch {
-                cloudRepo.saveTask(
-                    command = command,
-                    summary = "Bulut kaydı oluşturuldu.",
-                    stepsSummary = "",
-                    status = "RUNNING"
-                )
-            }
-        }
     }
 
     fun stopAutomation() {
@@ -233,9 +219,6 @@ class PilotViewModel(application: Application) : AndroidViewModel(application) {
     fun addMacro(name: String, trigger: String, command: String) {
         viewModelScope.launch {
             pilotRepo.addMacro(name, trigger, command)
-            if (Firebase.auth.currentUser != null) {
-                cloudRepo.saveMacro(name, trigger, command)
-            }
         }
     }
     fun deleteMacro(id: Long) { viewModelScope.launch { pilotRepo.deleteMacro(id) } }
@@ -243,9 +226,6 @@ class PilotViewModel(application: Application) : AndroidViewModel(application) {
     fun addContextMemory(key: String, value: String, category: String) {
         viewModelScope.launch {
             pilotRepo.addContextMemory(key, value, category)
-            if (Firebase.auth.currentUser != null) {
-                cloudRepo.saveMemory(key, value, category)
-            }
         }
     }
     fun deleteContextMemory(id: Long) { viewModelScope.launch { pilotRepo.deleteContextMemory(id) } }

@@ -102,8 +102,6 @@ fun SettingsScreen(
     onClearLogs: () -> Unit,
     onAddMemory: (String, String, String) -> Unit,
     onDeleteMemory: (Long) -> Unit,
-    userEmail: String? = null,
-    onSignOut: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var wakeWordDraft by remember(prefs.wakeWord) { mutableStateOf(prefs.wakeWord) }
@@ -398,32 +396,6 @@ fun SettingsScreen(
                     ) {
                         Text("Play Beyanı")
                     }
-                }
-            }
-        }
-
-        // Section 7: Firebase Account & Cloud Sync
-        item {
-            SettingsCard(title = stringResource(R.string.account_section)) {
-                Text(
-                    text = stringResource(R.string.cloud_connected),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = PilotEmerald
-                )
-                if (!userEmail.isNullOrBlank()) {
-                    Text(
-                        text = userEmail,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                OutlinedButton(
-                    onClick = onSignOut,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("sign_out_button")
-                ) {
-                    Text(stringResource(R.string.sign_out_button), color = PilotCoral)
                 }
             }
         }
