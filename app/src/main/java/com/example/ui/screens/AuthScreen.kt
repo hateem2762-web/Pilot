@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.app.Activity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -43,7 +44,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -58,18 +58,18 @@ import com.example.ui.theme.PilotCyan
 
 @Composable
 fun AuthScreen(
+    hostActivity: Activity,
     onAuthSuccess: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
+    val credentialManager = remember(hostActivity) { CredentialManager.create(hostActivity) }
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
         attemptSilentGoogleSignIn(
-            context = context,
+            context = hostActivity,
             credentialManager = credentialManager,
             scope = scope,
             onSuccess = onAuthSuccess,
@@ -168,7 +168,7 @@ fun AuthScreen(
                     errorMessage = null
                     isLoading = true
                     launchInteractiveGoogleSignIn(
-                        context = context,
+                        context = hostActivity,
                         credentialManager = credentialManager,
                         scope = scope,
                         onSuccess = {
