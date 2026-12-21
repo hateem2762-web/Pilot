@@ -1,6 +1,5 @@
 package com.example
 
-import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.AssetManager
@@ -34,13 +33,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -49,26 +43,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.cloud.signOutGoogle
 import com.example.core.configureAppCheck
 import com.example.ui.PilotViewModel
 import com.example.ui.components.InAppSkydiveBubble
-import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.PilotTheme
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
 import java.util.Locale
 
 private object Routes {
@@ -98,10 +86,7 @@ class MainActivity : ComponentActivity() {
 
             LocalizedAppContainer(languageCode = prefs.language) {
                 PilotTheme(themeMode = prefs.themeMode) {
-                    AuthGatedPilotRoot(
-                        viewModel = viewModel,
-                        hostActivity = this@MainActivity
-                    )
+                    PilotAppRoot(viewModel = viewModel)
                 }
             }
         }
@@ -144,45 +129,7 @@ private fun LocalizedAppContainer(
 }
 
 @Composable
-private fun AuthGatedPilotRoot(
-    viewModel: PilotViewModel,
-    hostActivity: Activity
-) {
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
-
-    DisposableEffect(Unit) {
-        val listener = FirebaseAuth.AuthStateListener { auth ->
-            currentUser = auth.currentUser
-        }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
-    }
-
-    if (currentUser == null) {
-        AuthScreen(
-            hostActivity = hostActivity,
-            onAuthSuccess = { currentUser = Firebase.auth.currentUser }
-        )
-    } else {
-        val uid = currentUser!!.uid
-        key(uid) {
-            PilotAppRoot(
-                viewModel = viewModel,
-                userEmail = currentUser?.email
-            )
-        }
-    }
-}
-
-@Composable
-private fun PilotAppRoot(
-    viewModel: PilotViewModel,
-    userEmail: String?
-) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
-
+private fun PilotAppRoot(viewModel: PilotViewModel) {
     val prefs by viewModel.preferences.collectAsStateWithLifecycle()
     val overlayState by viewModel.overlayState.collectAsStateWithLifecycle()
     val tasks by viewModel.tasks.collectAsStateWithLifecycle()
@@ -333,9 +280,7 @@ private fun PilotAppRoot(
                                 onDeleteMacro = { viewModel.deleteMacro(it) },
                                 onClearLogs = { viewModel.clearSafetyLogs() },
                                 onAddMemory = { k, v, cat -> viewModel.addContextMemory(k, v, cat) },
-                                onDeleteMemory = { viewModel.deleteContextMemory(it) },
-                                userEmail = userEmail,
-                                onSignOut = { signOutGoogle(credentialManager, scope) }
+                                onDeleteMemory = { viewModel.deleteContextMemory(it) }
                             )
                         }
                     }
